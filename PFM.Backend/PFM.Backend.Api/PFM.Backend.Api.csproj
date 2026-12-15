@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <!-- XML doc comments feed the OpenAPI document (summaries/descriptions in Swagger UI). -->
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <!-- Not every public member needs a comment (1591), and an action documenting e.g. its route parameters need not document cancellationToken or the request body (1573). -->
+        <NoWarn>$(NoWarn);1591;1573</NoWarn>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <!-- Gives this class library access to ASP.NET Core (controllers, ProblemDetails, ...). -->
+      <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\PFM.Backend.Business\PFM.Backend.Business.csproj" />
+    </ItemGroup>
+
+</Project>

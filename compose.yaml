@@ -1,0 +1,25 @@
+# docker compose up --build
+#   App:     http://localhost:4200
+#   API:     http://localhost:5191 (Swagger UI: http://localhost:5191/swagger)
+services:
+  backend:
+    build:
+      context: ./PFM.Backend
+      dockerfile: PFM.Backend.Startup/Dockerfile
+    ports:
+      - "5191:8080"
+    volumes:
+      - pfm-data:/app/data
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./PFM.Frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  pfm-data:

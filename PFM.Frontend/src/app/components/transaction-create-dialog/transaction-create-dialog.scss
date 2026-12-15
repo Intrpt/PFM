@@ -1,0 +1,65 @@
+.transaction-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+}
+
+.transaction-form mat-form-field {
+  width: 100%;
+}
+
+.amount-row {
+  display: flex;
+  gap: 0.5rem;
+
+  .amount-field {
+    flex: 1 1 auto;
+  }
+
+  .currency-field {
+    flex: 0 0 9rem;
+    width: 9rem;
+  }
+}
+
+.category-row {
+  display: flex;
+  gap: 0.5rem;
+
+  .type-field {
+    flex: 0 0 9rem;
+    width: 9rem;
+  }
+
+  .category-field {
+    flex: 1 1 auto;
+  }
+
+  .add-category-button {
+    flex: 0 0 auto;
+    // Centers the button on the 56px outline field, not on field plus hint.
+    margin-top: 8px;
+  }
+}
+
+.rate-error,
+.category-error {
+  color: var(--mat-sys-error);
+}
+
+.converted-amount {
+  margin: 0 0 0.5rem;
+}
+
+.amount-sign {
+  font-weight: 600;
+
+  &--income {
+    color: #18794e;
+  }
+
+  &--expense {
+    color: #b42318;
+  }
+}

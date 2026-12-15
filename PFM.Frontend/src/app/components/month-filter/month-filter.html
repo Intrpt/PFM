@@ -1,0 +1,48 @@
+<!-- Month -->
+<mat-form-field class="month-filter__month" appearance="outline" subscriptSizing="dynamic">
+  <mat-label>Month</mat-label>
+  <mat-select
+    [value]="selectedMonth()"
+    (selectionChange)="onMonthChanged($event.value)"
+  >
+    @for (month of months; track month.value) {
+      <mat-option [value]="month.value">
+        {{ month.label }}
+      </mat-option>
+    }
+  </mat-select>
+</mat-form-field>
+
+<!-- Year -->
+<mat-form-field
+  class="month-filter__year"
+  appearance="outline"
+  subscriptSizing="dynamic"
+  [class.month-filter__year--invalid]="yearInvalid()">
+  <mat-label>Year</mat-label>
+  <input
+    matInput
+    type="number"
+    [min]="minYear"
+    [max]="maxYear"
+    step="1"
+    [value]="selectedYear()"
+    [attr.aria-invalid]="yearInvalid()"
+    (input)="onYearInput($event)"
+    (blur)="onYearBlur($event)"
+  />
+  @if (yearInvalid()) {
+    <mat-hint class="month-filter__year-error" role="alert">
+      {{ minYear }}–{{ maxYear }} only
+    </mat-hint>
+  }
+</mat-form-field>
+
+<button
+  mat-stroked-button
+  type="button"
+  matTooltip="Monthly summary (printable)"
+  (click)="openMonthlySummaryDialog()">
+  <mat-icon>summarize</mat-icon>
+  Summary
+</button>

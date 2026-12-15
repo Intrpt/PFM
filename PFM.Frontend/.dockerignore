@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.angular/
+out-tsc/
+coverage/
+tmp/
+.idea/
+.vscode/
+.git/
+npm-debug.log
+Dockerfile
+.dockerignore

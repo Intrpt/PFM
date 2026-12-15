@@ -1,0 +1,25 @@
+.budget-period {
+  margin: 0 0 0.75rem;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.budget-form {
+  padding-top: 0.25rem;
+
+  mat-form-field {
+    width: 100%;
+  }
+}
+
+.budget-error {
+  margin: 0.75rem 0 0;
+  color: var(--mat-sys-error);
+}
+
+.budget-delete {
+  color: var(--mat-sys-error);
+}
+
+.spacer {
+  flex: 1 1 auto;
+}

@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="compose.yaml" />
+  </Folder>
+  <Project Path="PFM.Backend.Api/PFM.Backend.Api.csproj" />
+  <Project Path="PFM.Backend.Business/PFM.Backend.Business.csproj" />
+  <Project Path="PFM.Backend.Data/PFM.Backend.Data.csproj" />
+  <Project Path="PFM.Backend.DataAccess/PFM.Backend.DataAccess.csproj" />
+  <Project Path="PFM.Backend.Startup/PFM.Backend.Startup.csproj" />
+</Solution>

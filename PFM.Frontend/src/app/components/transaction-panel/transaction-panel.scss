@@ -1,0 +1,160 @@
+:host {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--mat-sys-outline-variant, #dedede);
+  border-radius: 12px;
+  background: var(--mat-sys-surface, #fff);
+  box-shadow: none;
+}
+
+.transaction-panel__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem 0.5rem;
+}
+
+.transaction-panel__filter {
+  flex: 1;
+  max-width: 24rem;
+}
+
+.transaction-panel__filter mat-icon[matPrefix] {
+  padding-inline: 0.75rem 0.25rem;
+  color: var(--mat-sys-on-surface-variant, #707070);
+}
+
+.transaction-panel__list {
+  padding: 0;
+}
+
+// Density -2 caps two-line items at a fixed height and clips the second line.
+.transaction-panel__item {
+  height: auto !important;
+  min-height: 3.75rem;
+  padding-block: 0.625rem;
+  padding-inline: 1.25rem;
+}
+
+.transaction-panel__marker {
+  display: grid !important;
+  width: 2.25rem !important;
+  height: 2.25rem !important;
+  place-items: center;
+  align-self: center;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  font-weight: 650;
+}
+
+.transaction-panel__marker--income {
+  color: #18794e;
+  background: #e7f5ed;
+}
+
+.transaction-panel__marker--expense {
+  color: #b42318;
+  background: #fff0ee;
+}
+
+.transaction-panel__name {
+  color: var(--mat-sys-on-surface, #202124);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.transaction-panel__category {
+  margin-top: 0.15rem;
+  color: var(--mat-sys-on-surface-variant, #707070);
+  font-size: 0.83rem;
+}
+
+.transaction-panel__meta {
+  display: flex !important;
+  align-items: center;
+  align-self: center !important;
+  gap: 0.25rem;
+  height: auto !important;
+}
+
+.transaction-panel__amount {
+  margin-inline-start: auto;
+  padding-inline-start: 1rem;
+  font-size: 1rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.transaction-panel__action {
+  color: var(--mat-sys-on-surface-variant, #707070);
+}
+
+.transaction-panel__empty {
+  display: flex;
+  min-height: 7rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+}
+
+.transaction-panel__empty-icon {
+  width: 40px;
+  height: 40px;
+  font-size: 40px;
+  color: var(--mat-sys-on-surface-variant, #707070);
+}
+
+.transaction-panel__empty-title {
+  color: var(--mat-sys-on-surface, #202124);
+  font-weight: 600;
+}
+
+.transaction-panel__empty-hint {
+  margin-bottom: 0.5rem;
+  color: var(--mat-sys-on-surface-variant, #707070);
+  font-size: 0.875rem;
+}
+
+.transaction-panel__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  border-top: 1px solid var(--mat-sys-outline-variant, #dedede);
+  background: var(--mat-sys-surface, #fff);
+}
+
+.transaction-panel__count {
+  color: var(--mat-sys-on-surface-variant, #666);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .transaction-panel__actions {
+    padding-inline: 0.75rem;
+  }
+
+  .transaction-panel__item {
+    padding-inline: 0.75rem;
+  }
+
+  .transaction-panel__meta {
+    gap: 0;
+  }
+
+  .transaction-panel__amount {
+    padding-inline-start: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  .transaction-panel__footer {
+    padding: 0.75rem;
+  }
+}

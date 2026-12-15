@@ -1,0 +1,119 @@
+<h2 mat-dialog-title>Monthly summary – {{ monthLabel }}</h2>
+
+<mat-dialog-content class="summary">
+  @if (summary.isLoading()) {
+    <mat-progress-bar mode="indeterminate" />
+  } @else if (errorMessage(); as error) {
+    <div class="summary__notice summary__notice--error" role="alert">
+      <mat-icon>error</mat-icon>
+      <span>{{ error }}</span>
+      <button mat-button type="button" (click)="reload()">Retry</button>
+    </div>
+  } @else if (summary.value(); as s) {
+    <div class="summary__totals">
+      <div>
+        <span class="summary__label">Total income</span>
+        <strong class="summary__income">{{ s.totalIncome | formatCurrency }}</strong>
+      </div>
+      <div>
+        <span class="summary__label">Total expenses</span>
+        <strong>{{ s.totalExpenses | formatCurrency }}</strong>
+      </div>
+      <div>
+        <span class="summary__label">Balance</span>
+        <strong [class.summary__negative]="s.balance < 0">{{ s.balance | formatCurrency }}</strong>
+      </div>
+    </div>
+
+    @if (isEmpty()) {
+      <p class="summary__empty" role="status">There are no transactions in {{ monthLabel }}.</p>
+    } @else {
+      @if (topExpense(); as top) {
+        <div class="summary__notice summary__notice--top">
+          <mat-icon>trending_up</mat-icon>
+          <span>Highest expense: <strong>{{ top.name }} – {{ top.total | formatCurrency }}</strong></span>
+        </div>
+      }
+
+      <h3>Expenses by category</h3>
+      @if (expenseCategories().length) {
+        <table class="summary__table">
+          <thead>
+            <tr><th>Category</th><th>Total</th><th>Share</th></tr>
+          </thead>
+          <tbody>
+            @for (c of expenseCategories(); track c.categoryId) {
+              <tr [class.summary__row--top]="c.categoryId === topExpense()?.categoryId">
+                <td>{{ c.name }}</td>
+                <td>{{ c.total | formatCurrency }}</td>
+                <td>{{ share(c, s.totalExpenses) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      } @else {
+        <p class="summary__hint">No expenses this month.</p>
+      }
+
+      <h3>Income by category</h3>
+      @if (incomeCategories().length) {
+        <table class="summary__table">
+          <thead>
+            <tr><th>Category</th><th>Total</th><th>Share</th></tr>
+          </thead>
+          <tbody>
+            @for (c of incomeCategories(); track c.categoryId) {
+              <tr>
+                <td>{{ c.name }}</td>
+                <td>{{ c.total | formatCurrency }}</td>
+                <td>{{ share(c, s.totalIncome) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      } @else {
+        <p class="summary__hint">No income this month.</p>
+      }
+    }
+
+    <h3>Budget vs. actual</h3>
+    @if (budgets().length) {
+      <table class="summary__table">
+        <thead>
+          <tr><th>Category</th><th>Budget</th><th>Spent</th><th>Remaining</th></tr>
+        </thead>
+        <tbody>
+          @for (b of budgets(); track b.id) {
+            <tr [class.summary__row--exceeded]="b.isExceeded">
+              <td>
+                @if (b.isExceeded) {
+                  <mat-icon class="summary__warning" aria-hidden="true">warning</mat-icon>
+                }
+                {{ b.categoryName }}
+              </td>
+              <td>{{ b.limit | formatCurrency }}</td>
+              <td>{{ b.spent | formatCurrency }}</td>
+              <td>
+                @if (b.isExceeded) {
+                  <strong>over by {{ b.exceededBy | formatCurrency }}</strong>
+                } @else {
+                  {{ b.remaining | formatCurrency }}
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    } @else {
+      <p class="summary__hint">No budgets set for this month.</p>
+    }
+  }
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" mat-dialog-close>Close</button>
+  <button mat-flat-button type="button" [disabled]="!summary.hasValue()" (click)="print()">
+    <mat-icon>print</mat-icon>
+    Print
+  </button>
+</mat-dialog-actions>

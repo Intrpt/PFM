@@ -1,0 +1,43 @@
+<h2 mat-dialog-title>{{ data.title }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" class="transaction-form">
+    <mat-form-field appearance="outline">
+      <mat-label>Name</mat-label>
+      <input matInput formControlName="name" [maxlength]="nameMaxLength" />
+      @if (form.controls.name.hasError('required')) {
+        <mat-error>Name is required.</mat-error>
+      } @else if (form.controls.name.hasError('blank')) {
+        <mat-error>Name must not be empty or only spaces.</mat-error>
+      } @else if (form.controls.name.hasError('maxlength')) {
+        <mat-error>Name must be at most {{ nameMaxLength }} characters.</mat-error>
+      }
+    </mat-form-field>
+
+
+    <mat-form-field appearance="outline">
+      <mat-label>Type</mat-label>
+      <mat-select formControlName="type">
+        <mat-option value="Income">
+          Income
+        </mat-option>
+        <mat-option value="Expense">
+          Expense
+        </mat-option>
+      </mat-select>
+      @if (data.category) {
+        <mat-hint>The type can only be changed while the category has no budgets.</mat-hint>
+      }
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="cancel()">
+    Cancel
+  </button>
+
+  <button mat-flat-button type="button" (click)="save()">
+    {{ data.saveButton }}
+  </button>
+</mat-dialog-actions>

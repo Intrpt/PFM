@@ -1,0 +1,92 @@
+<div class="transaction-panel">
+  <div class="transaction-panel__actions">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic" class="transaction-panel__filter">
+      <mat-icon matPrefix>search</mat-icon>
+      <mat-label>Search transactions</mat-label>
+      <input
+        matInput
+        type="search"
+        [value]="searchName()"
+        (input)="onFilterChanged($any($event.target).value)"
+      />
+    </mat-form-field>
+
+    <button mat-flat-button color="primary" type="button" (click)="openCreateTransactionDialog()">
+      <mat-icon>add</mat-icon>
+      New transaction
+    </button>
+  </div>
+
+  @if (transactions().length) {
+    <mat-list class="transaction-panel__list" aria-label="Transactions">
+      @for (transaction of transactions(); track transaction.id) {
+        <mat-list-item class="transaction-panel__item">
+          <span
+            matListItemIcon
+            class="transaction-panel__marker"
+            [class.transaction-panel__marker--income]="transaction.type === 'Income'"
+            [class.transaction-panel__marker--expense]="transaction.type === 'Expense'"
+          >
+            {{ transaction.type === 'Income' ? '+' : '−' }}
+          </span>
+
+          <span matListItemTitle class="transaction-panel__name">
+            {{ transaction.name }}
+          </span>
+          <span matListItemLine class="transaction-panel__category">
+            {{ transaction.date | date: 'MMM d, y' : undefined : appLocale }} · {{ transaction.categoryName }}
+          </span>
+
+          <div matListItemMeta class="transaction-panel__meta">
+            <span
+              class="transaction-panel__amount"
+              [style.color]="amountColor(transaction.type)"
+            >
+              {{ amountPrefix(transaction.type) }}{{ transactionAmount(transaction) | formatCurrency }}
+            </span>
+
+            <button
+              mat-icon-button
+              type="button"
+              class="transaction-panel__action"
+              (click)="openUpdateTransactionDialog(transaction)"
+              [attr.aria-label]="'Edit transaction ' + transaction.name"
+              matTooltip="Edit"
+            >
+              <mat-icon>edit</mat-icon>
+            </button>
+
+            <button
+              mat-icon-button
+              type="button"
+              class="transaction-panel__action"
+              (click)="openDeleteTransactionDialog(transaction)"
+              [attr.aria-label]="'Delete transaction ' + transaction.name"
+              matTooltip="Delete"
+            >
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        </mat-list-item>
+        @if (!$last) {
+          <mat-divider />
+        }
+      }
+    </mat-list>
+
+    <footer class="transaction-panel__footer">
+      <span class="transaction-panel__count">{{ transactionCountLabel() }}</span>
+    </footer>
+  } @else {
+    <div class="transaction-panel__empty" role="status">
+      <mat-icon class="transaction-panel__empty-icon" aria-hidden="true">receipt_long</mat-icon>
+      <span class="transaction-panel__empty-title">No transactions found</span>
+      <span class="transaction-panel__empty-hint">
+        There are no matching transactions for this month.
+      </span>
+      <button mat-stroked-button type="button" (click)="openCreateTransactionDialog()">
+        Add transaction
+      </button>
+    </div>
+  }
+</div>

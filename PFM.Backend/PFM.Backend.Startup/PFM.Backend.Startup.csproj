@@ -1,0 +1,32 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <!-- XML doc comments feed the OpenAPI document (summaries/descriptions in Swagger UI). -->
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <!-- Not every public member needs a comment. -->
+        <NoWarn>$(NoWarn);1591</NoWarn>
+        <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+        <DockerfileContext>..</DockerfileContext>
+        <!-- Run on a newer major runtime (e.g. .NET 11) if no .NET 10 runtime is installed. -->
+        <RollForward>Major</RollForward>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
+        <!-- Required for `dotnet ef` with this project as startup project (migrations live in PFM.Data). -->
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="11.0.1" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\PFM.Backend.Data\PFM.Backend.Data.csproj" />
+        <ProjectReference Include="..\PFM.Backend.Api\PFM.Backend.Api.csproj" />
+    </ItemGroup>
+
+</Project>

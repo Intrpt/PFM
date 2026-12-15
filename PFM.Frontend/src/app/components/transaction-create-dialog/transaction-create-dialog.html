@@ -1,0 +1,170 @@
+<h2 mat-dialog-title>
+  @if (isEdit) {
+    Edit transaction
+  } @else {
+    @switch (selectedType()) {
+      @case ('Income') { New income }
+      @case ('Expense') { New expense }
+      @default { New transaction }
+    }
+  }
+</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" class="transaction-form">
+    <mat-form-field appearance="outline">
+      <mat-label>Name</mat-label>
+      <input matInput formControlName="name" />
+      @if (form.controls.name.hasError('required')) {
+        <mat-error>Name is required</mat-error>
+      } @else if (form.controls.name.hasError('blank')) {
+        <mat-error>Name must not consist of spaces only</mat-error>
+      } @else if (form.controls.name.hasError('maxlength')) {
+        <mat-error>Name must be at most {{ nameMaxLength }} characters</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Date</mat-label>
+      <input matInput type="date" formControlName="date" />
+      @if (form.controls.date.hasError('required')) {
+        <mat-error>A valid date is required</mat-error>
+      }
+    </mat-form-field>
+
+    <div class="amount-row">
+      <mat-form-field appearance="outline" class="amount-field">
+        <mat-label>Amount</mat-label>
+        <input
+          matInput
+          type="number"
+          min="0.01"
+          step="0.01"
+          formControlName="amount"
+        />
+        @if (selectedType(); as type) {
+          <span
+            matTextPrefix
+            class="amount-sign"
+            [class.amount-sign--income]="type === 'Income'"
+            [class.amount-sign--expense]="type === 'Expense'"
+          >{{ type === 'Income' ? '+' : '−' }}&nbsp;</span>
+        }
+        <span matTextSuffix>{{ formValue().currency }}</span>
+        @if (form.controls.amount.invalid) {
+          <mat-error>Amount must be greater than 0</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="currency-field">
+        <mat-label>Currency</mat-label>
+        <mat-select formControlName="currency">
+          @for (currency of currencies(); track currency.code) {
+            <mat-option [value]="currency.code">
+              {{ currency.code }} – {{ currency.name }}
+            </mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    @if (isForeignCurrency()) {
+      <mat-form-field appearance="outline">
+        <mat-label>Exchange rate (1 {{ formValue().currency }} = x EUR)</mat-label>
+        <input
+          matInput
+          type="number"
+          min="0"
+          step="0.0001"
+          formControlName="rate"
+        />
+        @switch (rateState().status) {
+          @case ('loading') {
+            <mat-hint>Loading exchange rate…</mat-hint>
+          }
+          @case ('error') {
+            <mat-hint class="rate-error">
+              Exchange rate could not be loaded, please enter it manually
+            </mat-hint>
+          }
+        }
+        @if (rateState(); as state) {
+          @if (state.status === 'loaded') {
+            @if (isRateManual()) {
+              <mat-hint>
+                Adjusted manually (fetched rate {{ state.rate }})
+              </mat-hint>
+              <button
+                mat-button
+                matTextSuffix
+                type="button"
+                (click)="resetRate()"
+              >
+                Reset
+              </button>
+            } @else {
+              <mat-hint>Rate as of {{ formatDate(state.date) }} (frankfurter.dev)</mat-hint>
+            }
+          }
+        }
+      </mat-form-field>
+
+      <p class="converted-amount">
+        Will be saved as <strong>{{ amountInEur() | formatCurrency }}</strong>
+      </p>
+    }
+
+    <div class="category-row">
+      <mat-form-field appearance="outline" class="type-field">
+        <mat-label>Type</mat-label>
+        <mat-select formControlName="type">
+          <mat-option value="Income">Income</mat-option>
+          <mat-option value="Expense">Expense</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="category-field">
+        <mat-label>Category</mat-label>
+        <mat-select formControlName="categoryId">
+          @for (category of filteredCategories(); track category.id) {
+            <mat-option [value]="category.id">{{ category.name }}</mat-option>
+          } @empty {
+            <mat-option disabled>No categories available</mat-option>
+          }
+        </mat-select>
+        @if (!selectedType()) {
+          <mat-hint>Choose a type first</mat-hint>
+        } @else if (categoryError(); as error) {
+          <mat-hint class="category-error">{{ error }}</mat-hint>
+        }
+      </mat-form-field>
+
+      <button
+        mat-icon-button
+        type="button"
+        class="add-category-button"
+        [disabled]="!selectedType()"
+        (click)="openCreateCategoryDialog()"
+        aria-label="Create new category"
+        title="Create new category"
+      >
+        <mat-icon>add</mat-icon>
+      </button>
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="cancel()">
+    Cancel
+  </button>
+
+  <button
+    mat-flat-button
+    type="button"
+    [disabled]="rateState().status === 'loading'"
+    (click)="save()"
+  >
+    {{ isEdit ? 'Save' : 'Create' }}
+  </button>
+</mat-dialog-actions>

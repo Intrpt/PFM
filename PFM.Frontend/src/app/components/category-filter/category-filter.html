@@ -1,0 +1,65 @@
+<span class="category-filter__label">Categories</span>
+<mat-chip-set class="category-filter__chips">
+  @for (category of categories(); track category.id) {
+    <mat-chip
+      (click)="categoryService.toggle(category.id)"
+      [class.selected]="categoryService.selectedId() === category.id"
+      [class.over-budget]="exceededBudgets().has(category.id)">
+      @if (exceededBudgets().get(category.id); as exceeded) {
+        <mat-icon
+          matChipAvatar
+          class="category-filter__chip-warning"
+          [attr.aria-label]="'Budget exceeded by ' + (exceeded.exceededBy | formatCurrency)"
+          [title]="'Budget exceeded by ' + (exceeded.exceededBy | formatCurrency)">
+          warning
+        </mat-icon>
+      }
+      <span>{{ category.name }}</span>
+      <button
+        matIconButton
+        matChipTrailingIcon
+        [matMenuTriggerFor]="categoryMenu"
+        [matMenuTriggerData]="{ category: category }"
+        (click)="$event.stopPropagation()">
+        <mat-icon>more_vert</mat-icon>
+      </button>
+    </mat-chip>
+  }
+</mat-chip-set>
+@if (categoriesError()) {
+  <button
+    matIconButton
+    type="button"
+    aria-label="Reload categories"
+    title="Categories could not be loaded – reload"
+    [disabled]="categoriesLoading()"
+    (click)="reloadCategories()">
+    <mat-icon>refresh</mat-icon>
+  </button>
+}
+<button mat-button type="button" class="category-filter__add" (click)="openCreateCategoryDialog()">
+  <mat-icon>add</mat-icon>
+  Category
+</button>
+
+<mat-menu #categoryMenu="matMenu">
+  <ng-template matMenuContent let-category="category">
+    <button mat-menu-item (click)="openDeleteCategoryDialog(category)">
+      <mat-icon>delete</mat-icon>
+      <span>Delete</span>
+    </button>
+
+    <button mat-menu-item (click)="openUpdateCategoryDialog(category)">
+      <mat-icon>edit</mat-icon>
+      <span>Edit</span>
+    </button>
+
+    <!-- Budgets only exist for expense categories (the backend rejects others with 400). -->
+    @if (category.type === 'Expense') {
+      <button mat-menu-item (click)="openEditBudgetsDialog(category)">
+        <mat-icon>shield</mat-icon>
+        <span>Edit Budget</span>
+      </button>
+    }
+  </ng-template>
+</mat-menu>

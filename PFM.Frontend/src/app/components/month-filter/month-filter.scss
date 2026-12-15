@@ -1,0 +1,39 @@
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.month-filter__month {
+  width: 150px;
+}
+
+.month-filter__year {
+  width: 110px;
+}
+
+.month-filter__year-error {
+  color: var(--mat-sys-error, #ba1a1a);
+  white-space: nowrap;
+}
+
+// Red outline while the typed year is out of range (no form control, so no Material error state).
+.month-filter__year--invalid {
+  --mat-form-field-outlined-outline-color: var(--mat-sys-error, #ba1a1a);
+  --mat-form-field-outlined-focus-outline-color: var(--mat-sys-error, #ba1a1a);
+  --mat-form-field-outlined-hover-outline-color: var(--mat-sys-error, #ba1a1a);
+  --mat-form-field-outlined-focus-label-text-color: var(--mat-sys-error, #ba1a1a);
+}
+
+@media (max-width: 640px) {
+  :host {
+    width: 100%;
+  }
+
+  .month-filter__month,
+  .month-filter__year {
+    flex: 1;
+    min-width: 0;
+  }
+}

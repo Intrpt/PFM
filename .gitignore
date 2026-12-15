@@ -1,0 +1,51 @@
+# ---------- Backend (.NET) ----------
+bin/
+obj/
+/packages/
+riderModule.iml
+/_ReSharper.Caches/
+
+# SQLite databases
+*.db
+*.db-shm
+*.db-wal
+
+# ---------- Frontend (Angular) ----------
+# Compiled output
+/PFM.Frontend/dist
+/PFM.Frontend/tmp
+/PFM.Frontend/out-tsc
+/PFM.Frontend/bazel-out
+
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Miscellaneous
+/PFM.Frontend/.angular/cache
+.sass-cache/
+/PFM.Frontend/connect.lock
+/PFM.Frontend/coverage
+/PFM.Frontend/libpeerconnection.log
+testem.log
+/PFM.Frontend/typings
+__screenshots__/
+
+# ---------- IDEs and editors ----------
+.idea/
+.vscode/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+.history/
+
+# ---------- Tools ----------
+.playwright-mcp/
+
+# ---------- System files ----------
+.DS_Store
+Thumbs.db

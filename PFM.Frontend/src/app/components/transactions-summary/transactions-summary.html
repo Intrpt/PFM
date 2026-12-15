@@ -1,0 +1,50 @@
+@if (errorMessage(); as error) {
+  <div class="transactions-summary__error" role="alert">
+    <mat-icon>error</mat-icon>
+    <span>{{ error }}</span>
+  </div>
+} @else {
+  <div class="transactions-summary">
+    <div class="transactions-summary__item">
+      <span class="transactions-summary__label">Income</span>
+      <strong class="transactions-summary__value transactions-summary__value--income">
+        {{ monthlyTotals().income | formatCurrency }}
+      </strong>
+    </div>
+
+    <div
+      class="transactions-summary__item"
+      [class.transactions-summary__item--over-budget]="budget()?.isExceeded">
+      @if (budget(); as budget) {
+        <span class="transactions-summary__label">Expenses / Budget</span>
+        <strong class="transactions-summary__value transactions-summary__value--expense">
+          {{ monthlyTotals().expense | formatCurrency }} / {{ budget.limit | formatCurrency }}
+        </strong>
+        @if (!budget.isExceeded) {
+          <span class="transactions-summary__hint">{{ budget.remaining | formatCurrency }} left</span>
+        } @else {
+          <div class="transactions-summary__budget-alert" role="alert">
+            <mat-icon>warning</mat-icon>
+            <span>Over by <strong>{{ budget.exceededBy | formatCurrency }}</strong></span>
+          </div>
+        }
+      } @else {
+        <span class="transactions-summary__label">Expenses</span>
+        <strong class="transactions-summary__value transactions-summary__value--expense">
+          {{ monthlyTotals().expense | formatCurrency }}
+        </strong>
+      }
+    </div>
+
+    <div class="transactions-summary__item transactions-summary__item--balance">
+      <span class="transactions-summary__label">Balance</span>
+      <strong
+        class="transactions-summary__value"
+        [class.transactions-summary__value--income]="monthlyBalance() >= 0"
+        [class.transactions-summary__value--expense]="monthlyBalance() < 0"
+      >
+        {{ monthlyBalance() | formatCurrency }}
+      </strong>
+    </div>
+  </div>
+}

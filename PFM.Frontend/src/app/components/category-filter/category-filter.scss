@@ -1,0 +1,44 @@
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.category-filter__label {
+  font: var(--mat-sys-label-medium);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.category-filter__chips {
+  min-width: 0;
+}
+
+.category-filter__chips .mdc-evolution-chip-set__chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.category-filter__add {
+  margin-left: auto;
+}
+
+mat-chip.selected {
+  --mat-chip-elevated-container-color: var(--mat-sys-secondary-container);
+  --mat-chip-label-text-color: var(--mat-sys-on-secondary-container);
+  --mat-chip-with-trailing-icon-trailing-icon-color: var(--mat-sys-on-secondary-container);
+  background: var(--mat-sys-secondary-container);
+  color: var(--mat-sys-on-secondary-container);
+}
+
+// Budget overrun: marker on the category chip.
+mat-chip.over-budget {
+  outline: 1px solid var(--mat-sys-error, #ba1a1a);
+}
+
+.category-filter__chip-warning {
+  color: var(--mat-sys-error, #ba1a1a);
+}
